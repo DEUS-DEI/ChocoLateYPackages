@@ -10,8 +10,8 @@ if ([System.Environment]::OSVersion.Version -lt [version]'10.0') {
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
   fileType       = 'exe'
-  url64bit       = 'https://desktop.githubusercontent.com/releases/3.7.2-beta1-fba1895d/GitHubDesktopSetup-x64.exe'
-  checksum64     = '2790fc936b75211361d629cf5087818594b8a40964ab37e6dfab39616d11bb4b'
+  url64bit       = 'https://desktop.githubusercontent.com/releases/3.7.2-beta2-132ab02b/GitHubDesktopSetup-x64.exe'
+  checksum64     = '038040feb261d86892b2a1bbb8e5ef19ade324bd92e6ceefc4ba4aea51300d60'
   checksumType64 = 'sha256'
   softwareName   = 'GitHub Desktop*'
   silentArgs     = '-s'
