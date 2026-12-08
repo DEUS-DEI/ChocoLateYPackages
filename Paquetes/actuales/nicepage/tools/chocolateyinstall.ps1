@@ -5,8 +5,8 @@
 $packageArgs = @{
   packageName    = $env:ChocolateyPackageName
   fileType       = 'exe'
-  url            = 'https://get.nicepage.com/Nicepage-9.0.5-full.exe'
-  checksum       = '44f30f9111a9bb4419d3db959bb55e28d5b21b7acfc175463fee0f745b3b5ac7'
+  url            = 'https://get.nicepage.com/Nicepage-9.0.11-full.exe'
+  checksum       = '6a4632edc688696988d2e5a9bced72b80e22d4eb080ac0857ba3133ff6fdb938'
   checksumType   = 'sha256'
   softwareName   = 'Nicepage*'
   silentArgs     = '/S'
