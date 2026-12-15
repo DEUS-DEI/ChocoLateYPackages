@@ -23,13 +23,14 @@ abajo.
   `update_packages.yml` sube a `main` directo cada dia), asi que no se usa `gh pr merge --auto` (fusionaria sin
   esperar a nada): la fusion la hace la sesion. Desde el 2026-11-21 el repositorio solo permite fusionar con commit de merge (squash y rebase
   apagados).
-- **Dos revisores automaticos: cubic (`cubic-dev-ai`) y Greptile** (desde el 2026-12-15). Del 2026-11-23 a ese dia
-  eran cuatro, con Devin Review y CodeRabbit (lo pidio el usuario: "probemos todas las que se puedan", "todo debe ser
-  en capas gratuitas"); el 2026-12-15 se comprobo que en los 45 PR desde el 7-dic Devin no reviso ninguno (sin saldo)
-  y CodeRabbit solo dejo resumenes, y el usuario pidio quitarlos ("Devin y CodeRabbit"). Sus apps siguen instaladas:
-  el estado `Devin Review` y la comprobacion y el resumen de CodeRabbit pueden seguir saliendo, pero no se esperan ni
-  se contestan. cubic y Greptile revisan cada PR al abrirlo y con cada push nuevo. Ninguno es comprobacion
-  obligatoria y nada de ellos se paga. Antes de fusionar:
+- **Dos revisores automaticos: cubic (`cubic-dev-ai`) y Greptile** (desde el 2026-12-15). Del 2026-11-23 a ese dia eran
+  cuatro, con Devin Review y CodeRabbit (lo pidio el usuario: "probemos todas las que se puedan", "todo debe ser en
+  capas gratuitas"); el 2026-12-15 se comprobo que en los 45 PR de RQR, AutoPlayerJKAF y kb desde el 7-dic Devin no
+  reviso ninguno (sin saldo) y CodeRabbit solo dejo resumenes, y el usuario pidio quitarlos ("Devin y CodeRabbit"). Sus
+  apps siguen instaladas: el estado `Devin Review` y la comprobacion y el resumen de CodeRabbit pueden seguir saliendo,
+  pero no se esperan, no se contestan y no cuentan para fusionar (ni como rojo ni como pendiente). cubic y Greptile
+  revisan cada PR al abrirlo y con cada push nuevo. Ninguno es comprobacion obligatoria y nada de ellos se paga. Antes
+  de fusionar:
   1. Esperar a que en el ultimo commit terminen las comprobaciones de cubic y `Greptile Review`. Uno que dice que no
      le queda cuota cuenta como no disponible desde que lo dice (Greptile lo dice en `Greptile Security`: "run out of
      review credits"); uno que a los 15 minutos (desde que se abrio el PR, para el primer commit, o desde el ultimo
