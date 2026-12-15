@@ -16,9 +16,10 @@ y no este archivo. Si una regla cambia, se cambia en los dos.
 - **Un PR que abre el agente se fusiona el mismo**, con merge commit (nunca squash), cuando su ultimo commit tiene en
   verde `Tests / test` y lo que aparezca de los revisores automaticos (salvo lo de uno no disponible), GitHub lo da por fusionable y no queda ningun
   comentario de revision por contestar. Nunca se fusiona el PR de un tercero sin que el usuario lo diga.
-- **Cuatro revisores automaticos** (2026-11-23): Devin Review, cubic, Greptile y CodeRabbit revisan cada PR y cada
-  push nuevo; ninguno es obligatorio. Antes de fusionar se espera a que en el ultimo commit terminen `Devin Review` y
-  las comprobaciones de cubic, `Greptile Review` y `CodeRabbit`: uno que dice que no le queda cuota no cuenta desde
+- **Dos revisores automaticos: cubic y Greptile** (2026-12-15; del 2026-11-23 a ese dia tambien Devin Review y
+  CodeRabbit, que ya no revisaban: sus apps siguen, pero no se esperan ni se contestan). Revisan cada PR y cada push
+  nuevo; ninguno es obligatorio. Antes de fusionar se espera a que en el ultimo commit terminen las comprobaciones de
+  cubic y `Greptile Review`: uno que dice que no le queda cuota no cuenta desde
   que lo dice, y uno que a los 15 minutos (desde que se abrio el PR o desde el ultimo push) no dejo nada, sigue
   pendiente o se cancelo, tampoco. Se lee todo lo suyo (hilos, comentarios y lo que agregan a la descripcion), lo real
   se corrige, lo demas se contesta y cada hilo se resuelve. Se fusiona ese commit con `gh pr merge --merge
