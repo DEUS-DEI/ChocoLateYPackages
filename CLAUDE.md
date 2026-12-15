@@ -23,15 +23,20 @@ abajo.
   `update_packages.yml` sube a `main` directo cada dia), asi que no se usa `gh pr merge --auto` (fusionaria sin
   esperar a nada): la fusion la hace la sesion. Desde el 2026-11-21 el repositorio solo permite fusionar con commit de merge (squash y rebase
   apagados).
-- **Cuatro revisores automaticos** (desde el 2026-11-23, lo pidio el usuario: "probemos todas las que se puedan",
-  "todo debe ser en capas gratuitas"): Devin Review, cubic (`cubic-dev-ai`), Greptile y CodeRabbit (`coderabbitai`)
-  revisan cada PR al abrirlo y con cada push nuevo (hasta ese dia Devin solo revisaba el primer commit). Ninguno es
-  comprobacion obligatoria y nada de ellos se paga. Antes de fusionar:
-  1. Esperar a que en el ultimo commit terminen el estado `Devin Review` y las comprobaciones de cubic, `Greptile
-     Review` y `CodeRabbit`. Uno que dice que no le queda cuota cuenta como no disponible desde que lo dice; uno que a
-     los 15 minutos (desde que se abrio el PR, para el primer commit, o desde el ultimo push) no dejo nada, sigue
-     pendiente o se cancelo, tambien. Lo de un revisor no disponible no cuenta ni como rojo ni como pendiente.
-  2. Leer lo de todos (hilos, comentarios generales y lo que agregan a la descripcion del PR), corregir lo real,
+- **Dos revisores automaticos: cubic (`cubic-dev-ai`) y Greptile** (desde el 2026-12-15). Del 2026-11-23 a ese dia eran
+  cuatro, con Devin Review y CodeRabbit (lo pidio el usuario: "probemos todas las que se puedan", "todo debe ser en
+  capas gratuitas"); el 2026-12-15 se comprobo que en los 45 PR de RQR, AutoPlayerJKAF y kb desde el 7-dic Devin no
+  reviso ninguno (sin saldo) y CodeRabbit solo dejo resumenes, y el usuario pidio quitarlos ("Devin y CodeRabbit"). Sus
+  apps siguen instaladas: el estado `Devin Review` y la comprobacion y el resumen de CodeRabbit pueden seguir saliendo,
+  pero no se esperan, no se contestan y no cuentan para fusionar (ni como rojo ni como pendiente). cubic y Greptile
+  revisan cada PR al abrirlo y con cada push nuevo. Ninguno es comprobacion obligatoria y nada de ellos se paga. Antes
+  de fusionar:
+  1. Esperar a que en el ultimo commit terminen las comprobaciones de cubic y `Greptile Review`. Uno que dice que no
+     le queda cuota cuenta como no disponible desde que lo dice (Greptile lo dice en `Greptile Security`: "run out of
+     review credits"); uno que a los 15 minutos (desde que se abrio el PR, para el primer commit, o desde el ultimo
+     push) no dejo nada, sigue pendiente o se cancelo, tambien. Lo de un revisor no disponible no cuenta ni como rojo
+     ni como pendiente.
+  2. Leer lo de los dos (hilos, comentarios generales y lo que agregan a la descripcion del PR), corregir lo real,
      contestar lo demas diciendo por que y resolver cada hilo.
   3. Fusionar ese mismo commit con `gh pr merge --merge --match-head-commit <sha>` cuando `Tests / test` este en verde
      (si ningun revisor estuvo disponible, `<sha>` es el del ultimo push). Aqui no se usa `--auto`: `main` no exige
@@ -39,8 +44,8 @@ abajo.
      vuelve al paso 1.
   Hasta que se fusione, la sesion sigue mirando el PR: lo que llegue antes (hilo o comentario general) se atiende en
   el mismo PR; lo que llegue despues de fusionar se atiende en otro PR. Al acabar las pruebas (cubic el 30-nov-2026,
-  Greptile y CodeRabbit el 7-dic-2026) quedan menos: cubic, 20 PR al mes; Greptile, sin creditos; CodeRabbit, en los
-  privados solo resumenes y con tope de revisiones seguidas.
+  Greptile el 7-dic-2026) quedan menos: cubic, 20 PR al mes; Greptile, 50 creditos al mes (plan Free desde el
+  2026-12-15; se renuevan el dia 15).
 
 
 
